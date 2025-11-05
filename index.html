@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌷 Миний Цэцэрлэг</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f5f9ff;
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #2b6cb0;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #fff;
+      margin: 8px auto;
+      padding: 10px;
+      width: 80%;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    form {
+      margin-top: 20px;
+      background: #fff;
+      display: inline-block;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 160px;
+    }
+    button {
+      padding: 8px 16px;
+      border: none;
+      background: #2b6cb0;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e4f91;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌷 Миний Цэцэрлэг</h1>
+  <h2>Хүүхдийн жагсаалт</h2>
+  <ul id="children-list">⏳ Уншиж байна...</ul>
+
+  <h2>👶 Шинэ хүүхэд нэмэх</h2>
+  <form id="add-form">
+    <input type="text" id="name" placeholder="Нэр" required>
+    <input type="number" id="age" placeholder="Нас" required>
+    <input type="text" id="group" placeholder="Бүлэг" required>
+    <button type="submit">Нэмэх</button>
+  </form>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyADsExX3AdWSmM8YAyqjHEQ8C-nndkYXds",
+      authDomain: "my-tsetserleg-5ab67.firebaseapp.com",
+      projectId: "my-tsetserleg-5ab67",
+      storageBucket: "my-tsetserleg-5ab67.firebasestorage.app",
+      messagingSenderId: "465008556491",
+      appId: "1:465008556491:web:f92ac634c6601c9da09e4e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // --- Хүүхдийн жагсаалт унших функц ---
+    async function loadChildren() {
+      const list = document.getElementById("children-list");
+      list.innerHTML = "";
+
+      const childrenCol = collection(db, "children");
+      const childrenSnapshot = await getDocs(childrenCol);
+
+      if (childrenSnapshot.empty) {
+        list.innerHTML = "<li>Одоогоор хүүхдийн мэдээлэл алга байна 👶</li>";
+        return;
+      }
+
+      childrenSnapshot.forEach(doc => {
+        const data = doc.data();
+        const li = document.createElement("li");
+        li.textContent = `${data.name} — ${data.age} настай, ${data.group} бүлэг`;
+        list.appendChild(li);
+      });
+    }
+
+    // --- Шинэ хүүхэд нэмэх ---
+    const form = document.getElementById("add-form");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const age = Number(document.getElementById("age").value);
+      const group = document.getElementById("group").value.trim();
+
+      if (!name || !age || !group) return alert("Бүх талбарыг бөглөнө үү!");
+
+      await addDoc(collection(db, "children"), { name, age, group });
+      alert("✅ Хүүхэд амжилттай нэмэгдлээ!");
+
+      form.reset();
+      loadChildren(); // шинэчлэн харуулах
+    });
+
+    // Хуудас ачаалахад ажиллуулна
+    loadChildren();
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌷 Миний Цэцэрлэг</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f5f9ff;
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #2b6cb0;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #fff;
+      margin: 8px auto;
+      padding: 10px;
+      width: 80%;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    form {
+      margin-top: 20px;
+      background: #fff;
+      display: inline-block;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 160px;
+    }
+    button {
+      padding: 8px 16px;
+      border: none;
+      background: #2b6cb0;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e4f91;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌷 Миний Цэцэрлэг</h1>
+  <h2>Хүүхдийн жагсаалт</h2>
+  <ul id="children-list">⏳ Уншиж байна...</ul>
+
+  <h2>👶 Шинэ хүүхэд нэмэх</h2>
+  <form id="add-form">
+    <input type="text" id="name" placeholder="Нэр" required>
+    <input type="number" id="age" placeholder="Нас" required>
+    <input type="text" id="group" placeholder="Бүлэг" required>
+    <button type="submit">Нэмэх</button>
+  </form>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyADsExX3AdWSmM8YAyqjHEQ8C-nndkYXds",
+      authDomain: "my-tsetserleg-5ab67.firebaseapp.com",
+      projectId: "my-tsetserleg-5ab67",
+      storageBucket: "my-tsetserleg-5ab67.firebasestorage.app",
+      messagingSenderId: "465008556491",
+      appId: "1:465008556491:web:f92ac634c6601c9da09e4e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // --- Хүүхдийн жагсаалт унших функц ---
+    async function loadChildren() {
+      const list = document.getElementById("children-list");
+      list.innerHTML = "";
+
+      const childrenCol = collection(db, "children");
+      const childrenSnapshot = await getDocs(childrenCol);
+
+      if (childrenSnapshot.empty) {
+        list.innerHTML = "<li>Одоогоор хүүхдийн мэдээлэл алга байна 👶</li>";
+        return;
+      }
+
+      childrenSnapshot.forEach(doc => {
+        const data = doc.data();
+        const li = document.createElement("li");
+        li.textContent = `${data.name} — ${data.age} настай, ${data.group} бүлэг`;
+        list.appendChild(li);
+      });
+    }
+
+    // --- Шинэ хүүхэд нэмэх ---
+    const form = document.getElementById("add-form");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const age = Number(document.getElementById("age").value);
+      const group = document.getElementById("group").value.trim();
+
+      if (!name || !age || !group) return alert("Бүх талбарыг бөглөнө үү!");
+
+      await addDoc(collection(db, "children"), { name, age, group });
+      alert("✅ Хүүхэд амжилттай нэмэгдлээ!");
+
+      form.reset();
+      loadChildren(); // шинэчлэн харуулах
+    });
+
+    // Хуудас ачаалахад ажиллуулна
+    loadChildren();
+  </script>
+
+</body>
+</html>
